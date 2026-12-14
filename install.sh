@@ -1,19 +1,19 @@
 #!/bin/bash
 #
-# Install evershell-agent from GitHub Releases.
+# Install the Tuelo agent (tuelo-agent) from GitHub Releases.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/oviano/evershell/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/oviano/evershell/main/install.sh | bash -s -- --version 1.2.0
+#   curl -fsSL https://tuelo.app/install.sh | bash
+#   curl -fsSL https://tuelo.app/install.sh | bash -s -- --version 1.2.0
 #
-# Platforms:
-#   macOS  - downloads a signed/notarized/stapled .pkg + install-macos.sh,
-#            installs to /usr/local/evershell-agent/ via `sudo installer`.
-#   Linux  - downloads a tarball containing install-ubuntu.sh.
+# Both platforms download a tarball and run the install script bundled inside
+# it. Installs are user-level (~/tuelo) — no sudo required. On macOS the
+# tarball carries the machine app, Developer ID-signed and notarized, installed
+# with its signature whole; only a developer's bare program is re-signed ad hoc.
 
 set -euo pipefail
 
-REPO="oviano/evershell"
+REPO="oviano/tuelo"
 VERSION=""
 
 while [ $# -gt 0 ]; do
@@ -44,7 +44,7 @@ case "$ARCH" in
         ;;
 esac
 
-# macOS uses universal binary
+# macOS: the one Mac archive, Apple silicon alone, by its release's system name (tuelo-agent/build.yaml)
 if [ "$PLATFORM" = "macos" ]; then
     ARCH_TAG="multi"
 fi
@@ -59,51 +59,33 @@ if [ -z "$VERSION" ]; then
     fi
 fi
 
-echo "Installing evershell-agent v${VERSION} (${PLATFORM}/${ARCH_TAG})..."
+echo "Installing the Tuelo agent v${VERSION} (${PLATFORM}/${ARCH_TAG})..."
 
 TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TMPDIR"' EXIT
 
+# The tarball bundles the platform install script beside the binary.
 if [ "$PLATFORM" = "macos" ]; then
-    # macOS distribution is a signed/notarized/stapled .pkg installed via
-    # `installer`. install-macos.sh is published alongside the .pkg in the
-    # release assets so we can use it as the entry point.
-    PKG="evershell-agent-${VERSION}-${PLATFORM}-${ARCH_TAG}.pkg"
-    PKG_URL="https://github.com/${REPO}/releases/download/v${VERSION}/${PKG}"
-    INSTALLER_URL="https://github.com/${REPO}/releases/download/v${VERSION}/install-macos.sh"
-
-    echo "Downloading ${PKG_URL}..."
-    if ! curl -fsSL "$PKG_URL" -o "${TMPDIR}/${PKG}"; then
-        echo "ERROR: Download failed. Check the version and platform."
-        echo "Available releases: https://github.com/${REPO}/releases"
-        exit 1
-    fi
-
-    echo "Downloading install-macos.sh..."
-    if ! curl -fsSL "$INSTALLER_URL" -o "${TMPDIR}/install-macos.sh"; then
-        echo "ERROR: Could not fetch install-macos.sh from release assets"
-        exit 1
-    fi
-    chmod +x "${TMPDIR}/install-macos.sh"
-    "${TMPDIR}/install-macos.sh" "${TMPDIR}/${PKG}"
+    INSTALL_SCRIPT="install-macos.sh"
 else
-    # Linux distribution is a tarball containing install-ubuntu.sh.
-    ARCHIVE="evershell-agent-${VERSION}-${PLATFORM}-${ARCH_TAG}.tar.gz"
-    URL="https://github.com/${REPO}/releases/download/v${VERSION}/${ARCHIVE}"
-
-    echo "Downloading ${URL}..."
-    if ! curl -fsSL "$URL" -o "${TMPDIR}/${ARCHIVE}"; then
-        echo "ERROR: Download failed. Check the version and platform."
-        echo "Available releases: https://github.com/${REPO}/releases"
-        exit 1
-    fi
-
-    tar xzf "${TMPDIR}/${ARCHIVE}" -C "$TMPDIR"
-
-    if [ ! -f "${TMPDIR}/install-ubuntu.sh" ]; then
-        echo "ERROR: install-ubuntu.sh not found in tarball"
-        exit 1
-    fi
-    chmod +x "${TMPDIR}/install-ubuntu.sh"
-    "${TMPDIR}/install-ubuntu.sh"
+    INSTALL_SCRIPT="install-ubuntu.sh"
 fi
+
+ARCHIVE="tuelo-agent-${VERSION}-${PLATFORM}-${ARCH_TAG}.tar.gz"
+URL="https://github.com/${REPO}/releases/download/v${VERSION}/${ARCHIVE}"
+
+echo "Downloading ${URL}..."
+if ! curl -fsSL "$URL" -o "${TMPDIR}/${ARCHIVE}"; then
+    echo "ERROR: Download failed. Check the version and platform."
+    echo "Available releases: https://github.com/${REPO}/releases"
+    exit 1
+fi
+
+tar xzf "${TMPDIR}/${ARCHIVE}" -C "$TMPDIR"
+
+if [ ! -f "${TMPDIR}/${INSTALL_SCRIPT}" ]; then
+    echo "ERROR: ${INSTALL_SCRIPT} not found in tarball"
+    exit 1
+fi
+chmod +x "${TMPDIR}/${INSTALL_SCRIPT}"
+"${TMPDIR}/${INSTALL_SCRIPT}"

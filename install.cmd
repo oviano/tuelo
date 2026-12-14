@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
 
-REM Install evershell-agent from GitHub Releases.
+REM Install tuelo-agent from GitHub Releases.
 REM
 REM Usage:
-REM   curl -fsSL https://raw.githubusercontent.com/oviano/evershell/main/install.cmd -o install.cmd && install.cmd && del install.cmd
+REM   curl -fsSL https://tuelo.app/install.cmd -o install.cmd && install.cmd && del install.cmd
 REM   install.cmd --version 0.9.0
 
 REM --- Parse arguments ---
@@ -29,8 +29,8 @@ if /i "%PROCESSOR_ARCHITECTURE%"=="ARM64" set "ARCH=arm_64"
 
 REM --- Get latest version if not specified ---
 
-set "REPO=oviano/evershell"
-set "TMPDIR=%TEMP%\evershell-install"
+set "REPO=oviano/tuelo"
+set "TMPDIR=%TEMP%\tuelo-install"
 if exist "!TMPDIR!" rmdir /s /q "!TMPDIR!"
 mkdir "!TMPDIR!"
 
@@ -55,11 +55,11 @@ if "!VERSION!"=="" (
     exit /b 1
 )
 
-echo Installing evershell-agent v!VERSION!...
+echo Installing tuelo-agent v!VERSION!...
 
 REM --- Download tarball ---
 
-set "ARCHIVE=evershell-agent-!VERSION!-windows-!ARCH!.tar.gz"
+set "ARCHIVE=tuelo-agent-!VERSION!-windows-!ARCH!.tar.gz"
 set "URL=https://github.com/%REPO%/releases/download/v!VERSION!/!ARCHIVE!"
 
 echo Downloading !URL!...

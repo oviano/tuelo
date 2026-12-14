@@ -1,8 +1,8 @@
 #
-# Install evershell-agent from GitHub Releases.
+# Install tuelo-agent from GitHub Releases.
 #
 # Usage:
-#   irm https://raw.githubusercontent.com/oviano/evershell/main/install.ps1 | iex
+#   irm https://tuelo.app/install.ps1 | iex
 #   .\install.ps1 -Version 0.9.0
 #
 
@@ -15,12 +15,12 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $ProgressPreference = 'SilentlyContinue'
 
-function Invoke-EvershellInstall {
+function Invoke-TueloInstall {
     param([string]$Version)
 
     # --- Detect architecture ---
 
-    $Repo = "oviano/evershell"
+    $Repo = "oviano/tuelo"
     $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm_64" } else { "x86_64" }
 
     # --- Get latest version if not specified ---
@@ -36,13 +36,13 @@ function Invoke-EvershellInstall {
         }
     }
 
-    Write-Host "Installing evershell-agent v$Version..."
+    Write-Host "Installing tuelo-agent v$Version..."
 
     # --- Download tarball ---
 
-    $Archive = "evershell-agent-$Version-windows-$Arch.tar.gz"
+    $Archive = "tuelo-agent-$Version-windows-$Arch.tar.gz"
     $Url = "https://github.com/$Repo/releases/download/v$Version/$Archive"
-    $TmpDir = Join-Path $env:TEMP "evershell-install"
+    $TmpDir = Join-Path $env:TEMP "tuelo-install"
 
     if (Test-Path $TmpDir) { Remove-Item $TmpDir -Recurse -Force }
     New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
@@ -85,7 +85,7 @@ function Invoke-EvershellInstall {
     return $InstallResult
 }
 
-$code = Invoke-EvershellInstall -Version $Version
+$code = Invoke-TueloInstall -Version $Version
 
 # Only `exit` when run as a script file (.\install.ps1 / -File), where it merely
 # ends the script. Under `irm ... | iex` the body runs in the caller's own
