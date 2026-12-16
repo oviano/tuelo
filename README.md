@@ -1,25 +1,66 @@
 # Tuelo
 
-Tuelo connects the Macs, Linux and Windows machines you own to your iPhone, iPad and Mac. Follow and steer the Claude
-Code sessions running on your machines, open a terminal on any of them, or see and control a machine's screen.
+Let one lead take care of the work, and answer its questions in your own time while the team works. Tuelo runs a team
+of AI sessions on the Macs, Linux and Windows machines you own, and you talk to one of them, the lead, from your
+iPhone, iPad or Mac.
 
-A small agent runs on each machine and keeps your sessions there. The Tuelo app on your devices connects to it.
+- **Leads and workers.** The lead starts worker sessions on its own machine or on another of its network, gives them
+  work, reads them and stops them. A worker can lead workers of its own, one level further down. Each reports back to
+  its lead soon after it comes to rest, so the lead hears how the work went without you passing it on.
+- **Questions on a Work list.** Each lead keeps a Work list of the questions it has for you, and carries on. You pick
+  one when it suits you, and the lead takes it up. The work you have decided on stands on the same list: waiting, being
+  worked on, done. A change or pictures to review come to you as a link in the conversation.
+- **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
+  Tuelo nor another session answers one for you.
+- **A lead that runs on.** When its conversation grows long, a session can start itself afresh with a recap of where
+  it stands, keeping its lead, its workers, its Work list and the prompts it has timed for itself.
 
-Tuelo is not a harness of its own: it is a control plane for the harness your sessions run in, an agentic development
-environment (ADE). Each Claude session is an ordinary Claude Code session. It runs with your own Claude Code settings,
-which Tuelo never changes, and its conversation is kept where Claude Code keeps it, so you can resume it in Claude Code
-without Tuelo; only Tuelo's own tools are missing there.
+[![A lead's page in Tuelo, with the sessions it leads under its row](pictures/lead.png)](pictures/lead.png)
 
-Tuelo adds tools around your sessions. A session can start itself afresh and run without end. A session can start
-worker sessions on its own machine or on another machine of its network, steer them, and hear back from each as it
-finishes; a worker can lead workers of its own, one level further down. So one session at the top can be your one point
-of contact for the work on a network, with the sessions under it started and closed as the work needs them, and the app
-shows each worker under the session that leads it. How you orchestrate them is yours: Tuelo does not choose a way.
+*A lead, with its workers under it.*
+
+[![A lead's Work list in Tuelo, with two questions waiting under To decide](pictures/work.png)](pictures/work.png)
+
+*A lead's Work list: questions wait for you while the team works on.*
+
+How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. Claude Code is
+supported today; Gemini and Codex are planned.
+
+Each session is an ordinary session of its tool. It runs with your own settings, which Tuelo never changes, and its
+conversation is kept where the tool keeps it, so you can resume it there without Tuelo; only Tuelo's own tools are
+missing there. A small agent on each machine keeps your sessions, and the Tuelo app on your devices connects to it.
+The app also opens a terminal on any of your machines, and shows and controls a machine's screen.
+
+## AI sessions
+
+Start one with a machine's "+" › New Claude Session…, in a folder of your choice. The conversation lives on the
+machine and keeps running while no device is connected; every device of yours sees the same conversation, can send
+prompts, and answers its questions and permission requests. A session a lead started stands under the lead's row.
+
+### Claude Code on the machine
+
+Claude sessions run the machine's own Claude Code, as the user the agent runs as. Install it for that user first. On a
+Mac or Linux the agent finds it in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, else on the `PATH`; on
+Windows, on the `PATH`.
+
+To sign it in from the app, tap the usage meters on the machine's row (or choose Claude Account… from a session's
+menu), then **Add Account…**. The app opens Claude's sign-in page; sign in there, and paste the code it shows back into
+the app. A machine can hold several accounts: tapping another switches every session on that machine, running and new.
+You can also sign in on the machine itself, with `claude`.
+
+## Terminals and screens
+
+- **Terminals:** "+" › New Terminal opens a shell on the machine. It keeps running across disconnects, and reconnecting
+  from any device picks it up where you left off.
+- **Screens:** "+" › New Screen shows a Mac, a Windows PC or a Linux desktop (X11), to control with keyboard and
+  mouse; a Mac's while its user is signed in. Only a device on your list, joined with a setup code, can open one. The
+  picture and sound go only to the device viewing, encrypted on the way, and are not recorded. In the Mac app, copied
+  text is shared both ways while you view (Edit › Use Shared Clipboard).
 
 ## What you need
 
 - **On each machine:** the Tuelo agent (below), and [Claude Code](https://docs.claude.com/en/docs/claude-code)
-  installed for the same user, for Claude sessions. Claude Code can be signed in from the app.
+  installed for the same user, for its AI sessions. Claude Code can be signed in from the app.
 - **Machines:** a Mac with Apple silicon (macOS 14 or later); Linux on x86_64 (built for Ubuntu); Windows on x86_64.
 - **Devices:** the Tuelo app on iPhone or iPad (iOS 26 or later), or on a Mac with Apple silicon (macOS 26 or later).
   The iPhone and iPad app is in beta through TestFlight, by invitation; the Mac app is a disk image on the
@@ -126,33 +167,12 @@ own setup code (see the relay's known gap below).
 That code works once, for ten minutes. A device you no longer have is removed from a machine's Edit Machine page,
 under Devices.
 
-## Sessions
-
-- **Claude sessions:** start one with a machine's "+" › New Claude Session…, in a folder of your choice. The
-  conversation lives on the machine and keeps running while no device is connected; every device of yours sees the
-  same conversation, can send prompts, and answers Claude's questions and permission requests.
-- **Terminals:** "+" › New Terminal opens a shell on the machine. It keeps running across disconnects, and reconnecting
-  from any device picks it up where you left off.
-- **Screens:** "+" › New Screen shows a Mac, a Windows PC or a Linux desktop (X11), to control with keyboard and
-  mouse.
-
-### Claude Code on the machine
-
-Claude sessions run the machine's own Claude Code, as the user the agent runs as. Install it for that user first. On a
-Mac or Linux the agent finds it in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, else on the `PATH`; on
-Windows, on the `PATH`.
-
-To sign it in from the app, tap the usage meters on the machine's row (or choose Claude Account… from a session's
-menu), then **Add Account…**. The app opens Claude's sign-in page; sign in there, and paste the code it shows back into
-the app. A machine can hold several accounts: tapping another switches every session on that machine, running and new.
-You can also sign in on the machine itself, with `claude`.
-
 ## Notifications
 
-The app notifies you when a Claude session needs you (a question, a permission request, or a turn that ends waiting
-for your decision), when a session finishes, when one reaches its usage limit and when it carries on after the reset,
-and when a terminal rings its bell or sends its own notification (OSC 9 or OSC 777). Nothing is sent for a session you
-are looking at.
+The app notifies you when a session needs you (a question, a permission request, or a turn that ends waiting for your
+decision), when a session finishes, when one reaches its usage limit and when it carries on after the reset, and when a
+terminal rings its bell or sends its own notification (OSC 9 or OSC 777). Nothing is sent for a session you are looking
+at.
 
 Notifications always go through Tuelo's relay, whatever the relay setting below: the machine needs outbound HTTPS to
 `relay.tuelo.app` on port 443, and the app needs notification permission.
@@ -282,7 +302,7 @@ On a Mac or Linux the agent stops and no longer starts at login; its files and d
   or Tailscale. Port 8025 must be open for TCP and UDP.
 - **No setup code:** `--pair` says why: the agent has not started yet (check its log), or four codes are already on
   show (each runs out within the hour).
-- **A Claude session will not start:** Claude Code must be installed for the agent's user, and signed in.
+- **A session will not start:** Claude Code must be installed for the agent's user, and signed in.
 - **No notifications:** allow notifications for Tuelo in the device's settings, and check that the machine can reach
   `relay.tuelo.app` over HTTPS.
 
