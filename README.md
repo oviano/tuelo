@@ -23,8 +23,9 @@ iPhone, iPad or Mac.
 
 *A lead's Work list: questions wait for you while the team works on.*
 
-How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. Claude Code is
-supported today; Gemini and Codex are planned.
+How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. To start from one, ask
+a session to set up an orchestration: it asks you a few questions, each with the answer it recommends, then writes the
+files a lead works by, yours to change. Claude Code is supported today; Gemini and Codex are planned.
 
 Each session is an ordinary session of its tool. It runs with your own settings, which Tuelo never changes, and its
 conversation is kept where the tool keeps it, so you can resume it there without Tuelo; only Tuelo's own tools are
