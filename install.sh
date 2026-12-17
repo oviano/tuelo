@@ -59,7 +59,7 @@ if [ -z "$VERSION" ]; then
     fi
 fi
 
-echo "Installing the Tuelo agent v${VERSION} (${PLATFORM}/${ARCH_TAG})..."
+echo "Installing the Tuelo Agent v${VERSION} (${PLATFORM}/${ARCH_TAG})..."
 
 TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TMPDIR"' EXIT

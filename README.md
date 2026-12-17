@@ -1,48 +1,49 @@
 # Tuelo
 
-Let one lead take care of the work, and answer its questions in your own time while the team works. Tuelo runs a team
-of AI sessions on the Macs, Linux and Windows machines you own, and you talk to one of them, the lead, from your
-iPhone, iPad or Mac.
+Let a Chief of Staff take care of the work, and answer its questions in your own time while the team works. Tuelo runs
+a team of AI sessions on the Macs, Linux and Windows machines you own, and you talk to one of them, the Chief of Staff,
+from your iPhone, iPad or Mac.
 
-- **Leads and workers.** The lead starts worker sessions on its own machine or on another of its network, gives them
-  work, reads them and stops them. A worker can lead workers of its own, one level further down. Each reports back to
-  its lead soon after it comes to rest, so the lead hears how the work went without you passing it on.
-- **Questions on a Work list.** Each lead keeps a Work list of the questions it has for you, and carries on. You pick
-  one when it suits you, and the lead takes it up. The work you have decided on stands on the same list: waiting, being
-  worked on, done. A change or pictures to review come to you as a link in the conversation.
+- **A Chief of Staff and its workers.** The Chief of Staff starts worker sessions on its own machine or on another of
+  its network, gives them work, reads them and stops them. One of them can be a Team Lead, with workers of its own one
+  level further down. Each reports back to its lead soon after it comes to rest, so its lead hears how the work went
+  without you passing it on.
+- **Questions on a Work list.** The Chief of Staff keeps a Work list of the questions it has for you, and carries on.
+  You pick one when it suits you, and the Chief of Staff takes it up. The work you have decided on stands on the same
+  list: waiting, being worked on, done. A change or pictures to review come to you as a link in the conversation.
 - **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
   Tuelo nor another session answers one for you.
-- **A lead that runs on.** When its conversation grows long, a session can start itself afresh with a recap of where
+- **Sessions that run on.** When its conversation grows long, a session can start itself afresh with a recap of where
   it stands, keeping its lead, its workers, its Work list and the prompts it has timed for itself.
 
-[![A lead's page in Tuelo, with the sessions it leads under its row](pictures/lead.png)](pictures/lead.png)
+[![The Chief of Staff's page in Tuelo, with the sessions it leads under its row](pictures/lead.png)](pictures/lead.png)
 
-*A lead, with its workers under it.*
+*The Chief of Staff, with its workers under it.*
 
-[![A lead's Work list in Tuelo, with two questions waiting under To decide](pictures/work.png)](pictures/work.png)
+[![The Chief of Staff's Work list in Tuelo, with two questions waiting under To decide](pictures/work.png)](pictures/work.png)
 
-*A lead's Work list: questions wait for you while the team works on.*
+*The Chief of Staff's Work list: questions wait for you while the team works on.*
 
 How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. To start from one, ask
 a session to set up an orchestration: it asks you a few questions, each with the answer it recommends, then writes the
-files a lead works by, yours to change. Claude Code is supported today; Gemini and Codex are planned.
+files the Chief of Staff works by, yours to change. Claude Code is supported today; Gemini and Codex are planned.
 
 Each session is an ordinary session of its tool. It runs with your own settings, which Tuelo never changes, and its
 conversation is kept where the tool keeps it, so you can resume it there without Tuelo; only Tuelo's own tools are
-missing there. A small agent on each machine keeps your sessions, and the Tuelo app on your devices connects to it.
-The app also opens a terminal on any of your machines, and shows and controls a machine's screen.
+missing there. A small program on each machine, the Tuelo Agent, keeps your sessions, and the Tuelo app on your devices
+connects to it. The app also opens a terminal on any of your machines, and shows and controls a machine's screen.
 
 ## AI sessions
 
 Start one with a machine's "+" › New Claude Session…, in a folder of your choice. The conversation lives on the
 machine and keeps running while no device is connected; every device of yours sees the same conversation, can send
-prompts, and answers its questions and permission requests. A session a lead started stands under the lead's row.
+prompts, and answers its questions and permission requests. A worker stands under its lead's row.
 
 ### Claude Code on the machine
 
-Claude sessions run the machine's own Claude Code, as the user the agent runs as. Install it for that user first. On a
-Mac or Linux the agent finds it in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, else on the `PATH`; on
-Windows, on the `PATH`.
+Claude sessions run the machine's own Claude Code, as the user the Tuelo Agent runs as. Install it for that user first.
+On a Mac or Linux the Tuelo Agent finds it in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, else on the
+`PATH`; on Windows, on the `PATH`.
 
 To sign it in from the app, tap the usage meters on the machine's row (or choose Claude Account… from a session's
 menu), then **Add Account…**. The app opens Claude's sign-in page; sign in there, and paste the code it shows back into
@@ -60,14 +61,14 @@ You can also sign in on the machine itself, with `claude`.
 
 ## What you need
 
-- **On each machine:** the Tuelo agent (below), and [Claude Code](https://docs.claude.com/en/docs/claude-code)
+- **On each machine:** the Tuelo Agent (below), and [Claude Code](https://docs.claude.com/en/docs/claude-code)
   installed for the same user, for its AI sessions. Claude Code can be signed in from the app.
 - **Machines:** a Mac with Apple silicon (macOS 14 or later); Linux on x86_64 (built for Ubuntu); Windows on x86_64.
 - **Devices:** the Tuelo app on iPhone or iPad (iOS 26 or later), or on a Mac with Apple silicon (macOS 26 or later).
   The iPhone and iPad app is in beta through TestFlight, by invitation; the Mac app is a disk image on the
   [releases page](https://github.com/oviano/tuelo/releases).
 
-## Install the agent
+## Install the Tuelo Agent
 
 On the machine, as the user whose sessions it will run:
 
@@ -100,13 +101,13 @@ What the installer does:
 - **Mac:** puts the Tuelo Agent app in `~/tuelo` and starts it at login. No administrator is needed; do not use
   `sudo`. To let Tuelo show and control this Mac's screen, turn on Tuelo Agent once in System Settings › Privacy &
   Security › Screen & System Audio Recording, and again under Accessibility. Updates keep both.
-- **Linux:** puts the agent in `~/tuelo` and runs it as a systemd user service. No `sudo` is needed for the install
-  itself; if the machine lacks a library the agent needs, the installer stops and names the `sudo apt install` command
+- **Linux:** puts the Tuelo Agent in `~/tuelo` and runs it as a systemd user service. No `sudo` is needed for the
+  install itself; if the machine lacks a library it needs, the installer stops and names the `sudo apt install` command
   to run first. It also says whether this machine's screen can be shown.
 - **Windows:** asks once for an administrator's approval, then puts Tuelo in `C:\Program Files\Tuelo`. A service,
-  Tuelo Screen Service, starts with the PC and keeps the agent running for you. The installer may install Microsoft's
-  Visual C++ runtime (Windows may ask for a restart) and Tuelo's virtual display and mouse, and lists Tuelo Agent in
-  Settings › Apps.
+  Tuelo Screen Service, starts with the PC and keeps the Tuelo Agent running for you. The installer may install
+  Microsoft's Visual C++ runtime (Windows may ask for a restart) and Tuelo's virtual display and mouse, and lists Tuelo
+  Agent in Settings › Apps.
 
 Each installer ends with **"Service running."** and a **setup code**: a QR code and its link, good for one hour. The QR
 code is drawn only where the installer runs in a terminal wide enough for it; otherwise the link is shown alone.
@@ -125,8 +126,8 @@ and from anywhere if its relay is on. Its row says how it is reached: "Direct" w
 "Not connected".
 
 A setup code works once, lasts an hour, and stops working after 20 wrong attempts. Anyone who can run commands as the
-user the agent runs as can make one, so show it only to a device that is yours. With the relay off (the default, see
-below) the device must reach the machine directly while it joins: locally, or over a VPN or Tailscale.
+user the Tuelo Agent runs as can make one, so show it only to a device that is yours. With the relay off (the default,
+see below) the device must reach the machine directly while it joins: locally, or over a VPN or Tailscale.
 
 ### A fresh setup code
 
@@ -165,8 +166,22 @@ The new device has all your machines. It reaches the machine whose code it scann
 anywhere if its relay is on. It reaches the others only if their relay is on; add any other to it with that machine's
 own setup code (see the relay's known gap below).
 
+If a device joins with that code after you have left its page, or after the app locked with the page up (with the lock
+off: after the app went behind), the app asks you first: **Add** lets it in to the network, **Don't Add** removes it
+from that network again if this join is what added it to the machine whose code it scanned. Until you answer it can use
+that one machine, and if the code ends unanswered it stays there.
+
 That code works once, for ten minutes. A device you no longer have is removed from a machine's Edit Machine page,
 under Devices.
+
+## The app's lock
+
+The app is locked when it opens, and again when you have been away from it for a minute: out of the app on iPhone and
+iPad; with no key or mouse used on a Mac, which also locks at once when it or its screen sleeps, or you switch to
+another user. Face ID, Touch ID or the device's passcode (a Mac's password) opens it. Sessions keep running while it is
+locked. To turn it off: **Settings › Security**.
+
+With the lock on, a device with no passcode must be given one before the app opens.
 
 ## Notifications
 
@@ -198,7 +213,7 @@ Already Added"), and from then on reaches it locally or over a VPN.
 
 ### Turning the relay on
 
-It is a setting for the machine's administrator, made with the system's own tool, and read when the agent starts:
+It is a setting for the machine's administrator, made with the system's own tool, and read when the Tuelo Agent starts:
 
 ```bash
 # Linux
@@ -217,9 +232,9 @@ reg add "HKLM\SOFTWARE\Policies\Tuelo" /v RelayRoute /t REG_DWORD /d 1 /f
 ```
 
 On Windows, then end `tuelo-agent` in Task Manager: the Tuelo Screen Service starts it again. To turn the relay off,
-remove the setting (or set it to `false`, or `0` on Windows) and restart the agent the same way.
+remove the setting (or set it to `false`, or `0` on Windows) and restart the Tuelo Agent the same way.
 
-The agent says which way it started in its log, `tuelo-agent.log` in its data folder (below):
+The Tuelo Agent says which way it started in its log, `tuelo-agent.log` in its data folder (below):
 `The relay route is on (...)`, or `The relay route is off (...)` with the reason. A setting that ordinary users could
 change is ignored, and the relay stays off.
 
@@ -248,9 +263,9 @@ What the person does by hand:
 When a release is out, the machine's row in the app says "Update available"; update it from the row's "+" or from the
 machine's page. Or run the installer again on the machine.
 
-## Running the agent
+## Running the Tuelo Agent
 
-To restart the agent and follow its log:
+To restart the Tuelo Agent and follow its log:
 
 ```bash
 # Mac
@@ -265,7 +280,7 @@ journalctl --user -u tuelo-agent -f
 On Windows, end `tuelo-agent` in Task Manager: the Tuelo Screen Service starts it again. Its log is
 `tuelo-agent.log` in its data folder.
 
-The agent's data folder holds its `settings.json` and its log, `tuelo-agent.log`:
+The Tuelo Agent's data folder holds its `settings.json` and its log, `tuelo-agent.log`:
 
 | System | Data folder |
 |---|---|
@@ -273,11 +288,11 @@ The agent's data folder holds its `settings.json` and its log, `tuelo-agent.log`
 | Linux | `~/.config/tuelo/tuelo-agent` |
 | Windows | `%APPDATA%\tuelo\tuelo-agent` |
 
-Settings you may change, then restart the agent:
+Settings you may change, then restart the Tuelo Agent:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `bind_port` | `8025` | The port the agent listens on, TCP and UDP |
+| `bind_port` | `8025` | The port the Tuelo Agent listens on, TCP and UDP |
 | `bind_address` | all addresses | The address it listens on |
 | `push_notifications.enabled` | `true` | Send notifications |
 
@@ -295,15 +310,15 @@ Settings you may change, then restart the agent:
 On Windows: Settings › Apps › Installed apps › Tuelo Agent › Uninstall, or in PowerShell
 `irm https://tuelo.app/uninstall.ps1 | iex`.
 
-On a Mac or Linux the agent stops and no longer starts at login; its files and data stay, to delete by hand.
+On a Mac or Linux the Tuelo Agent stops and no longer starts at login; its files and data stay, to delete by hand.
 
 ## Troubleshooting
 
 - **The app cannot reach the machine:** with the relay off, the device must reach the machine locally, or over a VPN
   or Tailscale. Port 8025 must be open for TCP and UDP.
-- **No setup code:** `--pair` says why: the agent has not started yet (check its log), or four codes are already on
-  show (each runs out within the hour).
-- **A session will not start:** Claude Code must be installed for the agent's user, and signed in.
+- **No setup code:** `--pair` says why: the Tuelo Agent has not started yet (check its log), or four codes are
+  already on show (each runs out within the hour).
+- **A session will not start:** Claude Code must be installed for the Tuelo Agent's user, and signed in.
 - **No notifications:** allow notifications for Tuelo in the device's settings, and check that the machine can reach
   `relay.tuelo.app` over HTTPS.
 
@@ -313,9 +328,10 @@ On a Mac or Linux the agent stops and no longer starts at login; its files and d
   the setup code's exchange; every later connection is pinned to that certificate.
 - A device joins by a setup code, proved by SPAKE2+ (RFC 9383): the code is used once and lasts an hour at most.
 - Each device has its own key, kept in its Secure Enclave or Keychain.
-- A device you let in can do everything the agent's user can do on the machine, including running commands. Show a
+- Letting a device in, or removing one, is signed only under your Face ID, Touch ID or passcode check.
+- A device you let in can do everything the Tuelo Agent's user can do on the machine, including running commands. Show a
   setup code only to a device that is yours.
 
 ## License
 
-The agent is released under the [MIT License](LICENSE).
+The Tuelo Agent is released under the [MIT License](LICENSE).

@@ -36,7 +36,7 @@ function Invoke-TueloInstall {
         }
     }
 
-    Write-Host "Installing tuelo-agent v$Version..."
+    Write-Host "Installing the Tuelo Agent v$Version..."
 
     # --- Download tarball ---
 
