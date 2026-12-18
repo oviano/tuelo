@@ -26,7 +26,9 @@ from your iPhone, iPad or Mac.
 
 How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. To start from one, ask
 a session to set up an orchestration: it asks you a few questions, each with the answer it recommends, then writes the
-files the Chief of Staff works by, yours to change. Claude Code is supported today; Gemini and Codex are planned.
+files the Chief of Staff works by, yours to change. The Chief of Staff runs in orchestration mode: it brings you a
+question card only for an item you have just picked or for a real blocker, with its reason; everything else waits on
+your Work list. Claude Code is supported today; Gemini and Codex are planned.
 
 Each session is an ordinary session of its tool. It runs with your own settings, which Tuelo never changes, and its
 conversation is kept where the tool keeps it, so you can resume it there without Tuelo; only Tuelo's own tools are
@@ -39,6 +41,12 @@ Start one with a machine's "+" › New Claude Session…, in a folder of your ch
 machine and keeps running while no device is connected; every device of yours sees the same conversation, can send
 prompts, and answers its questions and permission requests. A worker stands under its lead's row.
 
+### Linked sessions
+
+You can link a session of yours with another person's, so that the two can exchange messages: choose **Linked
+Sessions** in the session's menu, send them an invite code, or use one they sent you. Only messages pass between the
+two, either of you can unlink, and each machine must allow other devices to connect.
+
 ### Claude Code on the machine
 
 Claude sessions run the machine's own Claude Code, as the user the Tuelo Agent runs as. Install it for that user first.
@@ -47,8 +55,9 @@ On a Mac or Linux the Tuelo Agent finds it in `~/.local/bin`, `/opt/homebrew/bin
 
 To sign it in from the app, tap the usage meters on the machine's row (or choose Claude Account… from a session's
 menu), then **Add Account…**. The app opens Claude's sign-in page; sign in there, and paste the code it shows back into
-the app. A machine can hold several accounts: tapping another switches every session on that machine, running and new.
-You can also sign in on the machine itself, with `claude`.
+the app. A machine can hold several accounts, each signed in there once: tapping another, then **Switch**, moves every
+session on that machine to it, running and new. One marked "Not signed in" has its own **Sign In** button. You can also
+sign in on the machine itself, with `claude`.
 
 ## Terminals and screens
 
@@ -63,7 +72,9 @@ You can also sign in on the machine itself, with `claude`.
 
 - **On each machine:** the Tuelo Agent (below), and [Claude Code](https://docs.claude.com/en/docs/claude-code)
   installed for the same user, for its AI sessions. Claude Code can be signed in from the app.
-- **Machines:** a Mac with Apple silicon (macOS 14 or later); Linux on x86_64 (built for Ubuntu); Windows on x86_64.
+- **Machines:** a Mac with Apple silicon (macOS 14 or later), not a virtual Mac: the Tuelo Agent keeps its key in the
+  Mac's Secure Enclave, which a virtual Mac does not have; Linux on x86_64 (built for Ubuntu); Windows on x86_64, with a
+  TPM 2.0 security chip, where the Tuelo Agent keeps the PC's key.
 - **Devices:** the Tuelo app on iPhone or iPad (iOS 26 or later), or on a Mac with Apple silicon (macOS 26 or later).
   The iPhone and iPad app is in beta through TestFlight, by invitation; the Mac app is a disk image on the
   [releases page](https://github.com/oviano/tuelo/releases).
@@ -122,8 +133,8 @@ code is drawn only where the installer runs in a terminal wide enough for it; ot
 
 There is nothing to type: no address and no digits. The app says the machine was added ("ubuntu-dev Added", for a
 machine named ubuntu-dev), and it appears in your list with its sessions. This device reaches it locally or over a VPN,
-and from anywhere if its relay is on. Its row says how it is reached: "Direct" with the round trip in milliseconds, "Relay", or
-"Not connected".
+and from anywhere if its relay is on. Its row says how it is reached: "Home" (by its name on the local network) or
+"Direct", with the round trip in milliseconds, "Relay", or "Not connected".
 
 A setup code works once, lasts an hour, and stops working after 20 wrong attempts. Anyone who can run commands as the
 user the Tuelo Agent runs as can make one, so show it only to a device that is yours. With the relay off (the default,
@@ -162,33 +173,36 @@ right-click a machine (long-press on iPhone and iPad) and choose Move to Network
    Link and Share Link.
 2. On the new device, choose Scan Setup Code, or Paste Setup Link on a Mac.
 
-The new device has all your machines. It reaches the machine whose code it scanned locally or over a VPN, and from
-anywhere if its relay is on. It reaches the others only if their relay is on; add any other to it with that machine's
-own setup code (see the relay's known gap below).
+With the code's page still up, the first device to join by it is let in at once. Once let in, a device has all your
+machines. It reaches the machine whose code it scanned locally or over a VPN, and from anywhere if its relay is on. It
+reaches the others only if their relay is on; add any other to it with that machine's own setup code (see the relay's
+known gap below).
 
 If a device joins with that code after you have left its page, or after the app locked with the page up (with the lock
-off: after the app went behind), the app asks you first: **Add** lets it in to the network, **Don't Add** removes it
-from that network again if this join is what added it to the machine whose code it scanned. Until you answer it can use
-that one machine, and if the code ends unanswered it stays there.
+off: after the app went behind), it waits outside, let in to none of your machines, until you answer. The app asks you,
+with a notification if you are not in it, and both devices show the same number. Check that the two match, then choose
+**Add** to let the device in to the network, or **Don't Add** (**Cancel** on a Mac) to keep it out. With no answer in
+ten minutes the wait ends, and nothing is let in.
 
 That code works once, for ten minutes. A device you no longer have is removed from a machine's Edit Machine page,
 under Devices.
 
 ## The app's lock
 
-The app is locked when it opens, and again when you have been away from it for a minute: out of the app on iPhone and
-iPad; with no key or mouse used on a Mac, which also locks at once when it or its screen sleeps, or you switch to
-another user. Face ID, Touch ID or the device's passcode (a Mac's password) opens it. Sessions keep running while it is
-locked. To turn it off: **Settings › Security**.
+The app is locked when it opens, and again when you have been away from it for a minute on iPhone and iPad. On a Mac it
+locks only when the Mac does: at once when the Mac or its screen sleeps, or you switch to another user, never while
+you are reading it. Face ID, Touch ID or the device's passcode (a Mac's password) opens it. Sessions keep running while
+it is locked. To turn it off: **Settings › Security**.
 
 With the lock on, a device with no passcode must be given one before the app opens.
 
 ## Notifications
 
 The app notifies you when a session needs you (a question, a permission request, or a turn that ends waiting for your
-decision), when a session finishes, when one reaches its usage limit and when it carries on after the reset, and when a
-terminal rings its bell or sends its own notification (OSC 9 or OSC 777). Nothing is sent for a session you are looking
-at.
+decision), when a session finishes or has news for you after working by itself, when one reaches its usage limit and when
+it carries on after the reset, and when a terminal rings its bell or sends its own notification (OSC 9 or OSC 777).
+Nothing is sent for a session you are looking at. It also tells you when a new device wants to join with your setup
+code, when one has joined, and when a Claude sign-in is about to end or has ended.
 
 Notifications always go through Tuelo's relay, whatever the relay setting below: the machine needs outbound HTTPS to
 `relay.tuelo.app` on port 443, and the app needs notification permission.
@@ -286,7 +300,11 @@ The Tuelo Agent's data folder holds its `settings.json` and its log, `tuelo-agen
 |---|---|
 | Mac | `~/Library/Application Support/tuelo/tuelo-agent` |
 | Linux | `~/.config/tuelo/tuelo-agent` |
-| Windows | `%APPDATA%\tuelo\tuelo-agent` |
+| Windows | `%LOCALAPPDATA%\tuelo\tuelo-agent` |
+
+On Windows the folder belongs to the PC, so a roaming profile never carries it to another. Earlier releases kept it in
+`%APPDATA%\tuelo\tuelo-agent`: the Tuelo Agent moves it across by itself, at a start when no session of it is still
+running, keeping the PC's pairings and sessions; until then it goes on using the earlier folder.
 
 Settings you may change, then restart the Tuelo Agent:
 
@@ -310,14 +328,17 @@ Settings you may change, then restart the Tuelo Agent:
 On Windows: Settings › Apps › Installed apps › Tuelo Agent › Uninstall, or in PowerShell
 `irm https://tuelo.app/uninstall.ps1 | iex`.
 
-On a Mac or Linux the Tuelo Agent stops and no longer starts at login; its files and data stay, to delete by hand.
+On a Mac or Linux the Tuelo Agent stops and no longer starts at login; its files and data stay, to delete by hand. On
+Windows its files and data are removed, and the PC's key from its security chip, so a PC installed again is a new
+machine to your devices.
 
 ## Troubleshooting
 
 - **The app cannot reach the machine:** with the relay off, the device must reach the machine locally, or over a VPN
   or Tailscale. Port 8025 must be open for TCP and UDP.
-- **No setup code:** `--pair` says why: the Tuelo Agent has not started yet (check its log), or four codes are
-  already on show (each runs out within the hour).
+- **No setup code:** `--pair` says why: this machine cannot keep its key (it names what to put right; the install ends
+  failed), the Tuelo Agent was not ready within 30 seconds (check its log; the install ends failed), or the codes on
+  show are at their cap (each runs out within the hour; the install ends with a warning).
 - **A session will not start:** Claude Code must be installed for the Tuelo Agent's user, and signed in.
 - **No notifications:** allow notifications for Tuelo in the device's settings, and check that the machine can reach
   `relay.tuelo.app` over HTTPS.
