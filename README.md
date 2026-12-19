@@ -9,7 +9,8 @@ from your iPhone, iPad or Mac.
   level further down. Each reports back to its lead soon after it comes to rest, so its lead hears how the work went
   without you passing it on.
 - **Questions on a Work list.** The Chief of Staff keeps a Work list of the questions it has for you, and carries on.
-  You pick one when it suits you, and the Chief of Staff takes it up. The work you have decided on stands on the same
+  You pick one when it suits you, and the Chief of Staff takes it up. An outcome you were waiting on waits there too,
+  To read: open it and the Chief of Staff explains it, with nothing asked of you. The work you have decided on stands on the same
   list: waiting, being worked on, done. A change or pictures to review come to you as a link in the conversation.
 - **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
   Tuelo nor another session answers one for you.
