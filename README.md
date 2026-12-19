@@ -14,7 +14,8 @@ from your iPhone, iPad or Mac.
 - **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
   Tuelo nor another session answers one for you.
 - **Sessions that run on.** When its conversation grows long, a session can start itself afresh with a recap of where
-  it stands, keeping its lead, its workers, its Work list and the prompts it has timed for itself.
+  it stands, keeping its lead, its workers, its Work list and the prompts it has timed for itself. One you killed has
+  its workers, its Work list and its timed prompts back when you resume its conversation.
 
 [![The Chief of Staff's page in Tuelo, with the sessions it leads under its row](pictures/lead.png)](pictures/lead.png)
 
@@ -174,9 +175,8 @@ right-click a machine (long-press on iPhone and iPad) and choose Move to Network
 2. On the new device, choose Scan Setup Code, or Paste Setup Link on a Mac.
 
 With the code's page still up, the first device to join by it is let in at once. Once let in, a device has all your
-machines. It reaches the machine whose code it scanned locally or over a VPN, and from anywhere if its relay is on. It
-reaches the others only if their relay is on; add any other to it with that machine's own setup code (see the relay's
-known gap below).
+machines, and reaches them locally or over a VPN, and from anywhere if their relay is on, each machine telling where it
+is; add a machine that cannot reach the relay at all with its own setup code (see the relay's known gap below).
 
 If a device joins with that code after you have left its page, or after the app locked with the page up (with the lock
 off: after the app went behind), it waits outside, let in to none of your machines, until you answer. The app asks you,
@@ -217,13 +217,13 @@ With the relay off, a machine:
 - is reached only directly, and is joined only directly;
 - still sends its notifications through the relay;
 - cannot be reached from elsewhere to act on a notification (an answer from the lock screen or a Watch);
-- hears that you removed a device only when one of your devices next connects to it directly; until then the removed
-  device still gets its notifications.
+- hears that you removed a device only when one of your devices, or another of your machines, next connects to it
+  directly; until then the removed device still gets its notifications.
 
-**Known gap with the relay off:** a device let in by Add a Device reaches only the machine whose code it scanned; it
-does not reach the other machines in the list. Until this is fixed, scan each of those machines' own setup code on that
-device (a fresh one, above; paste its setup link on a Mac): the app says the machine is already added ("ubuntu-dev
-Already Added"), and from then on reaches it locally or over a VPN.
+**Known gap with the relay off:** a device let in by Add a Device does not reach a machine that cannot reach the relay at
+all, not even for its notifications. Scan that machine's own setup code on that device (a fresh one, above; paste its
+setup link on a Mac): the app says the machine is already added ("ubuntu-dev Already Added"), and from then on reaches
+it locally or over a VPN.
 
 ### Turning the relay on
 
