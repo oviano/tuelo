@@ -9,7 +9,8 @@ from your iPhone, iPad or Mac.
   level further down. Each reports back to its lead soon after it comes to rest, so its lead hears how the work went
   without you passing it on.
 - **Questions on a Work list.** The Chief of Staff keeps a Work list of the questions it has for you, and carries on.
-  You pick one when it suits you, and the Chief of Staff takes it up. An outcome you were waiting on waits there too,
+  You pick one when it suits you, and the Chief of Staff takes it up. A question that cannot wait is marked urgent: it
+  stands first with a red mark, and its notification can come through your Focus. An outcome you were waiting on waits there too,
   To read: open it and the Chief of Staff explains it, with nothing asked of you. The work you have decided on stands on the same
   list: waiting, being worked on, done. A change or pictures to review come to you as a link in the conversation.
 - **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
@@ -29,7 +30,7 @@ from your iPhone, iPad or Mac.
 How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. To start from one, ask
 a session to set up an orchestration: it asks you a few questions, each with the answer it recommends, then writes the
 files the Chief of Staff works by, yours to change. The Chief of Staff runs in orchestration mode: it brings you a
-question card only for an item you have just picked or for a real blocker, with its reason; everything else waits on
+question card only in a turn your pick of an item opened; everything else waits on
 your Work list. Claude Code is supported today; Gemini and Codex are planned.
 
 Each session is an ordinary session of its tool. It runs with your own settings, which Tuelo never changes, and its
@@ -42,6 +43,11 @@ connects to it. The app also opens a terminal on any of your machines, and shows
 Start one with a machine's "+" › New Claude Session…, in a folder of your choice. The conversation lives on the
 machine and keeps running while no device is connected; every device of yours sees the same conversation, can send
 prompts, and answers its questions and permission requests. A worker stands under its lead's row.
+
+Send a message while Claude is working and it waits in the box above the field, and stands on the page where you sent
+it, in a dashed outline. Within a few seconds Claude's short reply stands under it. When Claude takes the message in,
+the outline turns solid where it stands. Each reply uses a little of your allowance: **Settings › Quick replies while
+Claude works** turns them off.
 
 ### Linked sessions
 
@@ -202,7 +208,9 @@ With the lock on, a device with no passcode must be given one before the app ope
 The app notifies you when a session needs you (a question, a permission request, or a turn that ends waiting for your
 decision), when a session finishes or has news for you after working by itself, when one reaches its usage limit and when
 it carries on after the reset, and when a terminal rings its bell or sends its own notification (OSC 9 or OSC 777).
-Nothing is sent for a session you are looking at. It also tells you when a new device wants to join with your setup
+Nothing is sent for a session you are looking at. A question kept on a Work list arrives quietly, in Notification Centre
+alone; an urgent one is Time Sensitive, so it can come through a Focus (turn that off for Tuelo in the device's
+notification settings). It also tells you when a new device wants to join with your setup
 code, when one has joined, and when a Claude sign-in is about to end or has ended.
 
 Notifications always go through Tuelo's relay, whatever the relay setting below: the machine needs outbound HTTPS to
