@@ -27,11 +27,9 @@ from your iPhone, iPad or Mac.
 
 *The Chief of Staff's Work list: questions wait for you while the team works on.*
 
-How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. To start from one, ask
-a session to set up an orchestration: it asks you a few questions, each with the answer it recommends, then writes the
-files the Chief of Staff works by, yours to change. The Chief of Staff runs in orchestration mode: it brings you a
-question card only in a turn your pick of an item opened; everything else waits on
-your Work list. Claude Code is supported today; Gemini and Codex are planned.
+How you run the team is yours: Tuelo gives the sessions the tools and leaves the method to you. The Chief of Staff
+runs in orchestration mode: it brings you a question card only in a turn your pick of an item opened; everything else
+waits on your Work list. Claude Code is supported today; Gemini and Codex are planned.
 
 Each session is an ordinary session of its tool. It runs with your own settings, which Tuelo never changes, and its
 conversation is kept where the tool keeps it, so you can resume it there without Tuelo; only Tuelo's own tools are
@@ -129,7 +127,9 @@ What the installer does:
   Agent in Settings › Apps.
 
 Each installer ends with **"Service running."** and a **setup code**: a QR code and its link, good for one hour. The QR
-code is drawn only where the installer runs in a terminal wide enough for it; otherwise the link is shown alone.
+code is drawn where the installer runs in a terminal wide enough for it; anywhere else (an AI agent's shell, say) it is
+saved as a picture instead, and the installer names the picture's file. The picture is for you alone, and it is removed
+with its code.
 
 ## Add a machine to the app
 
@@ -261,23 +261,19 @@ The Tuelo Agent says which way it started in its log, `tuelo-agent.log` in its d
 `The relay route is on (...)`, or `The relay route is off (...)` with the reason. A setting that ordinary users could
 change is ignored, and the relay stays off.
 
-## Installing with Claude
+## Installing with an AI agent
 
-A person's own Claude Code can do most of this on the machine. Steps it can run:
+Tell your AI agent on the machine "Set up Tuelo from
+https://github.com/oviano/tuelo/blob/HEAD/SETUP_WITH_AI.md": it installs the Tuelo Agent and takes you through
+connecting a device, step by step. What you do by hand:
 
-1. Check Claude Code is installed for this user: `claude --version`.
-2. Run the installer for the system (above) and read its output to the end: it should say "Service running." and show
-   a setup code.
-3. On Linux, if the installer names missing libraries, run the `sudo apt install` command it gives (with the person's
-   approval), then the installer again.
-4. Give the person the setup link from the output. It is a secret: give it only to them.
-5. To turn the relay on, run the commands above for the system, only if the person wants it.
-
-What the person does by hand:
-
-- On Windows, approve the administrator prompt the installer raises.
-- Scan the QR code with Scan Setup Code on their iPhone or iPad, or paste the link with Paste Setup Link on a Mac.
-- Sign Claude Code in: in the app (Add Account…) or with `claude` on the machine; the browser step is theirs.
+- On a Mac, and on Linux with a desktop, the AI agent opens a picture of the QR code for you. On Linux with no
+  desktop, it shows you the setup link instead.
+- On Windows, approve the administrator prompt the installer raises; keep the install window open until the device has
+  joined.
+- Allow the local network when the Mac or the app asks.
+- Scan the QR code with Scan Setup Code on your iPhone or iPad, or paste the link with Paste Setup Link on a Mac.
+- Sign Claude Code in: in the app (Add Account…) or with `claude` on the machine; the browser step is yours.
 - On a Mac, for the screen, turn on Tuelo Agent in Screen & System Audio Recording and Accessibility.
 - Use `sudo` or an administrator prompt where a step needs one.
 
