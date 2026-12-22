@@ -10,9 +10,10 @@ from your iPhone, iPad or Mac.
   without you passing it on.
 - **Questions on a Work list.** The Chief of Staff keeps a Work list of the questions it has for you, and carries on.
   You pick one when it suits you, and the Chief of Staff takes it up. A question that cannot wait is marked urgent: it
-  stands first with a red mark, and its notification can come through your Focus. An outcome you were waiting on waits there too,
-  To read: open it and the Chief of Staff explains it, with nothing asked of you. The work you have decided on stands on the same
-  list: waiting, being worked on, done. A change or pictures to review come to you as a link in the conversation.
+  stands first with a red mark, and its notification can come through your Focus. An outcome you were waiting on waits
+  there too, under To read. Open it and the Chief of Staff explains it, with nothing asked of you. The work you have
+  decided on stands on the same list: waiting, being worked on, done. A change or pictures put up for you to review open
+  from Files, or with "View the change" or "View the pictures" on the question or notice about them.
 - **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
   Tuelo nor another session answers one for you.
 - **Sessions that run on.** When its conversation grows long, a session can start itself afresh with a recap of where
@@ -38,20 +39,22 @@ connects to it. The app also opens a terminal on any of your machines, and shows
 
 ## AI sessions
 
-Start one with a machine's "+" › New Claude Session…, in a folder of your choice. The conversation lives on the
-machine and keeps running while no device is connected; every device of yours sees the same conversation, can send
-prompts, and answers its questions and permission requests. A worker stands under its lead's row.
+How to do each thing in the app is in the [user guide](user-guide/).
 
-Send a message while Claude is working and it waits in the box above the field, and stands on the page where you sent
-it, in a dashed outline. Within a few seconds Claude's short reply stands under it. When Claude takes the message in,
-the outline turns solid where it stands. Each reply uses a little of your allowance: **Settings › Quick replies while
-Claude works** turns them off.
+Start one on any of your machines, in a folder of your choice
+([Start a Claude session](user-guide/sessions.md#start-a-claude-session)). The conversation lives on the machine and
+keeps running while no device is connected; every device of yours sees the same conversation, can send prompts, and
+answers its questions and permission requests. A worker stands under its lead's row.
+
+You can send a message while Claude is working: it waits for Claude to take it in, and Claude replies briefly at once
+([Write while Claude works](user-guide/conversation.md#write-while-claude-works)).
 
 ### Linked sessions
 
-You can link a session of yours with another person's, so that the two can exchange messages: choose **Linked
-Sessions** in the session's menu, send them an invite code, or use one they sent you. Only messages pass between the
-two, either of you can unlink, and each machine must allow other devices to connect.
+You can link a session of yours with another person's, so that the two can exchange messages, by an invite code one of
+you sends the other
+([Make a linked-session invite](user-guide/workers-and-linked-sessions.md#make-a-linked-session-invite)). Only messages
+pass between the two, either of you can unlink, and each machine must allow other devices to connect.
 
 ### Claude Code on the machine
 
@@ -59,20 +62,19 @@ Claude sessions run the machine's own Claude Code, as the user the Tuelo Agent r
 On a Mac or Linux the Tuelo Agent finds it in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, else on the
 `PATH`; on Windows, on the `PATH`.
 
-To sign it in from the app, tap the usage meters on the machine's row (or choose Claude Account… from a session's
-menu), then **Add Account…**. The app opens Claude's sign-in page; sign in there, and paste the code it shows back into
-the app. A machine can hold several accounts, each signed in there once: tapping another, then **Switch**, moves every
-session on that machine to it, running and new. One marked "Not signed in" has its own **Sign In** button. You can also
-sign in on the machine itself, with `claude`.
+Sign it in from the app
+([Add an account, sign in or renew](user-guide/accounts-and-usage.md#add-an-account-sign-in-or-renew)), or on the
+machine itself, with `claude`. A machine can hold several accounts, and switching moves every session on it, running and
+new, to the one you choose ([Switch account](user-guide/accounts-and-usage.md#switch-account)).
 
 ## Terminals and screens
 
-- **Terminals:** "+" › New Terminal opens a shell on the machine. It keeps running across disconnects, and reconnecting
-  from any device picks it up where you left off.
-- **Screens:** "+" › New Screen shows a Mac, a Windows PC or a Linux desktop (X11), to control with keyboard and
-  mouse; a Mac's while its user is signed in. Only a device on your list, joined with a setup code, can open one. The
-  picture and sound go only to the device viewing, encrypted on the way, and are not recorded. In the Mac app, copied
-  text is shared both ways while you view (Edit › Use Shared Clipboard).
+- **Terminals:** a shell on the machine. It keeps running across disconnects, and reconnecting from any device picks it
+  up where you left off ([Open a terminal](user-guide/terminal-and-screen.md#open-a-terminal)).
+- **Screens:** the app shows a Mac, a Windows PC or a Linux desktop (X11), to control with keyboard and mouse; a Mac's
+  while its user is signed in. Only a device on your list, joined with a setup code, can open one. The picture and sound
+  go only to the device viewing, encrypted on the way, and are not recorded
+  ([View a machine's screen](user-guide/terminal-and-screen.md#view-a-machines-screen)).
 
 ## What you need
 
@@ -173,45 +175,28 @@ QR code in that terminal. At most four codes can be on show at once.
 In the app, your machines can be grouped under a heading called a network. The machines of one network work together
 and share one list of your devices, so a device let in to a network is let in to each of its machines.
 
-Add a Device lets a new device in to a network with a code shown on a device you already use, so it needs a network:
-right-click a machine (long-press on iPhone and iPad) and choose Move to Network › New Network.
-
-1. On a device already in, open **Settings › Add a Device…** (or a machine's Edit Machine › Devices › Add a Device…).
-   It shows a QR code headed with the network it adds to ("Adding to Home", for a network named Home), with Copy
-   Link and Share Link.
-2. On the new device, choose Scan Setup Code, or Paste Setup Link on a Mac.
-
-With the code's page still up, the first device to join by it is let in at once. Once let in, a device has all your
-machines, and reaches them locally or over a VPN, and from anywhere if their relay is on, each machine telling where it
-is; add a machine that cannot reach the relay at all with its own setup code (see the relay's known gap below).
-
-If a device joins with that code after you have left its page, or after the app locked with the page up (with the lock
-off: after the app went behind), it waits outside, let in to none of your machines, until you answer. The app asks you,
-with a notification if you are not in it, and both devices show the same number. Check that the two match, then choose
-**Add** to let the device in to the network, or **Don't Add** (**Cancel** on a Mac) to keep it out. With no answer in
-ten minutes the wait ends, and nothing is let in.
-
-That code works once, for ten minutes. A device you no longer have is removed from a machine's Edit Machine page,
-under Devices.
+A device you already use shows a code that lets the new one in to a network
+([Add an iPhone, iPad or another Mac](user-guide/machines-networks-devices.md#add-an-iphone-ipad-or-another-mac)). With
+the code's page still up, the first device to join by it is let in at once; one that joins later waits, let in to none
+of your machines, until you answer
+([Approve a new device](user-guide/machines-networks-devices.md#approve-a-new-device)). Once let in, a device has all
+your machines, and reaches them locally or over a VPN, and from anywhere if their relay is on, each machine telling
+where it is; add a machine that cannot reach the relay at all with its own setup code (see the relay's known gap below).
+A device you no longer have is removed in the app ([Remove a device](user-guide/networks.md#remove-a-device)).
 
 ## The app's lock
 
-The app is locked when it opens, and again when you have been away from it for a minute on iPhone and iPad. On a Mac it
-locks only when the Mac does: at once when the Mac or its screen sleeps, or you switch to another user, never while
-you are reading it. Face ID, Touch ID or the device's passcode (a Mac's password) opens it. Sessions keep running while
-it is locked. To turn it off: **Settings › Security**.
-
-With the lock on, a device with no passcode must be given one before the app opens.
+The app is locked when it opens, and Face ID, Touch ID or the device's passcode (a Mac's password) opens it. When it
+locks and how to turn it off: [Lock](user-guide/lock.md).
 
 ## Notifications
 
 The app notifies you when a session needs you (a question, a permission request, or a turn that ends waiting for your
 decision), when a session finishes or has news for you after working by itself, when one reaches its usage limit and when
 it carries on after the reset, and when a terminal rings its bell or sends its own notification (OSC 9 or OSC 777).
-Nothing is sent for a session you are looking at. A question kept on a Work list arrives quietly, in Notification Centre
-alone; an urgent one is Time Sensitive, so it can come through a Focus (turn that off for Tuelo in the device's
-notification settings). It also tells you when a new device wants to join with your setup
-code, when one has joined, and when a Claude sign-in is about to end or has ended.
+Nothing is sent for a session you are looking at. It also tells you when a new device wants to join with your setup
+code, when one has joined, and when a Claude sign-in is about to end or has ended
+([Notifications](user-guide/notifications.md)).
 
 Notifications always go through Tuelo's relay, whatever the relay setting below: the machine needs outbound HTTPS to
 `relay.tuelo.app` on port 443, and the app needs notification permission.
@@ -279,8 +264,8 @@ connecting a device, step by step. What you do by hand:
 
 ## Updating
 
-When a release is out, the machine's row in the app says "Update available"; update it from the row's "+" or from the
-machine's page. Or run the installer again on the machine.
+When a release is out, the machine's row in the app says "Update available"; update it from the app
+([Update a machine](user-guide/updating.md#update-a-machine)), or run the installer again on the machine.
 
 ## Running the Tuelo Agent
 
