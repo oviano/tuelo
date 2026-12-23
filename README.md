@@ -54,7 +54,9 @@ You can send a message while Claude is working: it waits for Claude to take it i
 You can link a session of yours with another person's, so that the two can exchange messages, by an invite code one of
 you sends the other
 ([Make a linked-session invite](user-guide/workers-and-linked-sessions.md#make-a-linked-session-invite)). Only messages
-pass between the two, either of you can unlink, and each machine must allow other devices to connect.
+pass between the two, either of you can unlink, and each machine must allow other devices to connect. On the Linked
+Sessions page you can also give the other session a name of your own, which the other person never sees
+([Name a linked session](user-guide/workers-and-linked-sessions.md#name-a-linked-session)).
 
 ### Claude Code on the machine
 
@@ -118,8 +120,10 @@ until it is updated (from the app, or by running the installer again).
 What the installer does:
 
 - **Mac:** puts the Tuelo Agent app in `~/tuelo` and starts it at login. No administrator is needed; do not use
-  `sudo`. To let Tuelo show and control this Mac's screen, turn on Tuelo Agent once in System Settings › Privacy &
-  Security › Screen & System Audio Recording, and again under Accessibility. Updates keep both.
+  `sudo`. To let Tuelo show and control this Mac's screen, turn on Tuelo Agent once on the screen recording page and
+  on the control page. These commands open them on the Mac:
+  `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'` and
+  `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'`. Updates keep both.
 - **Linux:** puts the Tuelo Agent in `~/tuelo` and runs it as a systemd user service. No `sudo` is needed for the
   install itself; if the machine lacks a library it needs, the installer stops and names the `sudo apt install` command
   to run first. It also says whether this machine's screen can be shown.
@@ -259,7 +263,9 @@ connecting a device, step by step. What you do by hand:
 - Allow the local network when the Mac or the app asks.
 - Scan the QR code with Scan Setup Code on your iPhone or iPad, or paste the link with Paste Setup Link on a Mac.
 - Sign Claude Code in: in the app (Add Account…) or with `claude` on the machine; the browser step is yours.
-- On a Mac, for the screen, turn on Tuelo Agent in Screen & System Audio Recording and Accessibility.
+- On a Mac, for the screen, turn on Tuelo Agent on the screen recording page and the control page. These commands open
+  them on the Mac: `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'` and
+  `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'`.
 - Use `sudo` or an administrator prompt where a step needs one.
 
 ## Updating
