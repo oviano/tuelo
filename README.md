@@ -13,7 +13,7 @@ from your iPhone, iPad or Mac.
   stands first with a red mark, and its notification can come through your Focus. An outcome you were waiting on waits
   there too, under To read. Open it and the Chief of Staff explains it, with nothing asked of you. The work you have
   decided on stands on the same list: waiting, being worked on, done. A change or pictures put up for you to review open
-  from Files, or with "View the change" or "View the pictures" on the question or notice about them.
+  with "View the change" or "View the pictures" on the question or notice about them.
 - **Only you answer.** A worker's question or permission request goes to its lead, which passes it up to you. Neither
   Tuelo nor another session answers one for you.
 - **Sessions that run on.** When its conversation grows long, a session can start itself afresh with a recap of where
@@ -62,7 +62,7 @@ Sessions page you can also give the other session a name of your own, which the 
 
 Claude sessions run the machine's own Claude Code, as the user the Tuelo Agent runs as. Install it for that user first.
 On a Mac or Linux the Tuelo Agent finds it in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, else on the
-`PATH`; on Windows, on the `PATH`.
+`PATH`; on Windows, in `.local\bin` of the user's folder, else on the `PATH`, one installed with npm last.
 
 Sign it in from the app
 ([Add an account, sign in or renew](user-guide/accounts-and-usage.md#add-an-account-sign-in-or-renew)), or on the
@@ -87,7 +87,8 @@ new, to the one you choose ([Switch account](user-guide/accounts-and-usage.md#sw
   TPM 2.0 security chip, where the Tuelo Agent keeps the PC's key.
 - **Devices:** the Tuelo app on iPhone or iPad (iOS 26 or later), or on a Mac with Apple silicon (macOS 26 or later).
   The iPhone and iPad app is in beta through TestFlight, by invitation; the Mac app is a disk image on the
-  [releases page](https://github.com/oviano/tuelo/releases).
+  [releases page](https://github.com/oviano/tuelo/releases): take the newest one not marked "Pre-release". One marked
+  "Pre-release" is a beta.
 
 ## Install the Tuelo Agent
 
@@ -108,22 +109,28 @@ irm https://tuelo.app/install.ps1 | iex
 curl -fsSL https://tuelo.app/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-To install a particular release, add its version:
+This installs the release that is out for everyone. On a machine that has a higher one, a beta, it says so in one line
+and installs everyone's in its place. To install a particular release, add its version:
 
 ```bash
 curl -fsSL https://tuelo.app/install.sh | bash -s -- --version <version>
 ```
 
 The app and the machines go together as one release: the app lists a machine of an older release as "Update needed"
-until it is updated (from the app, or by running the installer again).
+until it is updated from the app.
 
 What the installer does:
 
 - **Mac:** puts the Tuelo Agent app in `~/tuelo` and starts it at login. No administrator is needed; do not use
-  `sudo`. To let Tuelo show and control this Mac's screen, turn on Tuelo Agent once on the screen recording page and
-  on the control page. These commands open them on the Mac:
-  `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'` and
-  `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'`. Updates keep both.
+  `sudo`. A Tuelo Agent already in `/Applications` is updated there; the installer asks for an administrator's
+  password only where that app belongs to the whole Mac, not to you, and updates from the app ask for none. At a first
+  install on macOS 15 or later, macOS asks whether Tuelo Agent may find devices on your local network: choose Allow.
+  Next macOS asks whether Tuelo Agent may see this Mac's screen: choose Open System Settings and turn on Tuelo Agent
+  there. On macOS 15 or later one more window follows, about its private window picker: choose Allow. The installer
+  waits for each answer; to go on without one, click its window and press Return. Last comes controlling this Mac from
+  your other devices: the installer says how many presses it takes and gives you ten seconds to leave it out, then says
+  each step. If you left it out, open this Mac's screen in the app on another device later and tap, click or type
+  there: this Mac then shows where to switch it on, and the device says the steps. Updates keep all of these.
 - **Linux:** puts the Tuelo Agent in `~/tuelo` and runs it as a systemd user service. No `sudo` is needed for the
   install itself; if the machine lacks a library it needs, the installer stops and names the `sudo apt install` command
   to run first. It also says whether this machine's screen can be shown.
@@ -159,7 +166,7 @@ see below) the device must reach the machine directly while it joins: locally, o
 Run this on the machine, as the same user:
 
 ```bash
-# Mac
+# Mac (/Applications/Tuelo\ Agent.app/... where the app is there)
 ~/tuelo/Tuelo\ Agent.app/Contents/MacOS/tuelo-agent --pair
 
 # Linux
@@ -263,15 +270,15 @@ connecting a device, step by step. What you do by hand:
 - Allow the local network when the Mac or the app asks.
 - Scan the QR code with Scan Setup Code on your iPhone or iPad, or paste the link with Paste Setup Link on a Mac.
 - Sign Claude Code in: in the app (Add Account…) or with `claude` on the machine; the browser step is yours.
-- On a Mac, for the screen, turn on Tuelo Agent on the screen recording page and the control page. These commands open
-  them on the Mac: `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'` and
-  `open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'`.
+- On a Mac, answer macOS's questions on its screen as the installer explains them, controlling the Mac last. If you left
+  that out, open the Mac's screen in the app on another device later and tap, click or type there: the Mac then shows
+  where to switch it on, and the device says the steps.
 - Use `sudo` or an administrator prompt where a step needs one.
 
 ## Updating
 
 When a release is out, the machine's row in the app says "Update available"; update it from the app
-([Update a machine](user-guide/updating.md#update-a-machine)), or run the installer again on the machine.
+([Update a machine](user-guide/updating.md#update-a-machine)).
 
 ## Running the Tuelo Agent
 
@@ -306,8 +313,9 @@ Settings you may change, then restart the Tuelo Agent:
 
 | Setting | Default | What it does |
 |---|---|---|
+| `allow_other_devices` | `true` | Let your other devices and machines reach this one. `false`: only the Tuelo app on this machine reaches it, by any route, and its sessions work with no other machine; notifications still arrive |
 | `bind_port` | `8025` | The port the Tuelo Agent listens on, TCP and UDP |
-| `bind_address` | all addresses | The address it listens on |
+| `bind_address` | all addresses | The address it listens on, while other devices are allowed |
 | `push_notifications.enabled` | `true` | Send notifications |
 
 ## Uninstall
@@ -324,14 +332,23 @@ Settings you may change, then restart the Tuelo Agent:
 On Windows: Settings › Apps › Installed apps › Tuelo Agent › Uninstall, or in PowerShell
 `irm https://tuelo.app/uninstall.ps1 | iex`.
 
-On a Mac or Linux the Tuelo Agent stops and no longer starts at login; its files and data stay, to delete by hand. On
-Windows its files and data are removed, and the PC's key from its security chip, so a PC installed again is a new
-machine to your devices.
+On Linux the Tuelo Agent stops and no longer starts at login; its files and data stay, to delete by hand. On a Mac it
+stops the Tuelo Agent and removes the app, from `~/tuelo` or `/Applications`. An app in `/Applications` that belongs to
+the whole Mac needs an administrator's password, and stays while another user of the Mac runs it. Its data stays, to
+delete by hand. On Windows its files and data are removed, and the PC's key from its security chip, so a PC installed
+again is a new machine to your devices.
 
 ## Troubleshooting
 
 - **The app cannot reach the machine:** with the relay off, the device must reach the machine locally, or over a VPN
-  or Tailscale. Port 8025 must be open for TCP and UDP.
+  or Tailscale. Port 8025 must be open for TCP and UDP. On a Mac, macOS must also allow Tuelo Agent its local network:
+  the Mac's page in the app says when it hasn't, and what to do there.
+- **After a restart on macOS 15, the local network is gone:** the Mac's terminals and screen don't show on your devices,
+  even where its page still says Home, and commands in its sessions that go to your local network say "No route to
+  host", although Tuelo Agent is switched on under Local Network. In System Settings › Privacy & Security › Local
+  Network, turn **Tuelo Agent** off, then on again. This cuts connections that commands have open, and they have to be
+  made again. The local network works again at once, sessions already open included. It can happen again after a later
+  restart.
 - **No setup code:** `--pair` says why: this machine cannot keep its key (it names what to put right; the install ends
   failed), the Tuelo Agent was not ready within 30 seconds (check its log; the install ends failed), or the codes on
   show are at their cap (each runs out within the hour; the install ends with a warning).
@@ -351,4 +368,5 @@ machine to your devices.
 
 ## License
 
-The Tuelo Agent is released under the [MIT License](LICENSE).
+The Tuelo Agent is released under the [MIT License](LICENSE). The app names the open-source software in it, with its
+licences, under **Acknowledgements**: in the **Help** menu on a Mac, at the bottom of Settings on iPhone and iPad.
